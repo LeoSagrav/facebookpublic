@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Publisher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📘 Facebook Publisher</h1>
+            <p>Publica contenido en tu página de Facebook</p>
+        </header>
+
+        <div id="page-info" class="page-info"></div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('text')">📝 Texto</button>
+            <button class="tab-btn" onclick="showTab('photo')">📷 Foto</button>
+            <button class="tab-btn" onclick="showTab('video')">🎥 Video</button>
+            <button class="tab-btn" onclick="showTab('link')">🔗 Enlace</button>
+        </div>
+
+        <!-- Publicar Texto -->
+        <div id="text-tab" class="tab-content active">
+            <form id="text-form">
+                <div class="form-group">
+                    <label for="text-message">Mensaje:</label>
+                    <textarea id="text-message" rows="5" placeholder="¿Qué quieres publicar?" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="text-link">Enlace (opcional):</label>
+                    <input type="url" id="text-link" placeholder="https://ejemplo.com">
+                </div>
+                <button type="submit" class="btn btn-primary">Publicar</button>
+            </form>
+        </div>
+
+        <!-- Publicar Foto -->
+        <div id="photo-tab" class="tab-content">
+            <form id="photo-form" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="photo-file">Seleccionar Foto:</label>
+                    <input type="file" id="photo-file" accept="image/*" required>
+                    <div id="photo-preview" class="preview"></div>
+                </div>
+                <div class="form-group">
+                    <label for="photo-message">Descripción:</label>
+                    <textarea id="photo-message" rows="3" placeholder="Añade una descripción..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Subir Foto</button>
+            </form>
+        </div>
+
+        <!-- Publicar Video -->
+        <div id="video-tab" class="tab-content">
+            <form id="video-form" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="video-file">Seleccionar Video:</label>
+                    <input type="file" id="video-file" accept="video/*" required>
+                    <small>Formatos soportados: MP4, MOV, AVI</small>
+                </div>
+                <div class="form-group">
+                    <label for="video-title">Título:</label>
+                    <input type="text" id="video-title" placeholder="Título del video">
+                </div>
+                <div class="form-group">
+                    <label for="video-message">Descripción:</label>
+                    <textarea id="video-message" rows="3" placeholder="Añade una descripción..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Subir Video</button>
+            </form>
+        </div>
+
+        <!-- Publicar Enlace -->
+        <div id="link-tab" class="tab-content">
+            <form id="link-form">
+                <div class="form-group">
+                    <label for="link-url">URL del Enlace:</label>
+                    <input type="url" id="link-url" placeholder="https://ejemplo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="link-message">Mensaje (opcional):</label>
+                    <textarea id="link-message" rows="3" placeholder="Añade un mensaje..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Publicar Enlace</button>
+            </form>
+        </div>
+
+        <!-- Resultado -->
+        <div id="result" class="result"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
